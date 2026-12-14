@@ -6,13 +6,13 @@ import { How } from "./components/How";
 import { Integrate } from "./components/Integrate";
 import { Receipts } from "./components/Receipts";
 import { REPO_URL } from "./lib/config";
-import { useScrollY } from "./hooks";
 
 function Mark() {
   return (
-    <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
-      <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" strokeWidth="4" />
-      <path d="M21 44 L32 19 L43 44 M25.5 37 H38.5" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="square" />
+    <svg viewBox="28 28 201 201" width="26" height="26" aria-hidden="true">
+      <path d="M72.8 28 H168.8 V149.6 L124 194.4 H28 V72.8 Z" fill="#e3b04b" />
+      <path d="M132.8 62 H228.8 V183.6 L184 228.4 H88 V106.8 Z" fill="#8fd3c1" />
+      <path d="M132.8 62 H168.8 V149.6 L124 194.4 H88 V106.8 Z" fill="#efe9da" />
     </svg>
   );
 }
@@ -26,8 +26,36 @@ const NAV: [string, string][] = [
 ];
 
 export default function App() {
-  const y = useScrollY();
   const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+
+  // The progress bar is moved directly, so scrolling never re-renders the page.
+  useEffect(() => {
+    let raf = 0;
+    let max = 1;
+    const measure = () => {
+      max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    const draw = () => {
+      raf = 0;
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, window.scrollY / max).toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    measure();
+    draw();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   // Section titles lift out of a mask once, as they enter the screen.
   // The heading is observed, not the clipped span, because clipped elements report no overlap.
@@ -47,15 +75,12 @@ export default function App() {
     return () => io.disconnect();
   }, []);
 
-  // The headline condenses a little as you scroll away from it.
-  const width = Math.max(78, 132 - y * 0.06);
-
   return (
-    <div ref={root} style={{ ["--hero-w" as string]: String(width) }}>
+    <div ref={root}>
       <a className="skip" href="#check">
         Skip to the checker
       </a>
-      <div className="progress-top" aria-hidden="true" style={{ transform: `scaleX(${Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight))})` }} />
+      <div className="progress-top" aria-hidden="true" ref={bar} />
       <header className="nav">
         <div className="wrap nav-in">
           <a className="brand" href="#check" aria-label="Assay, back to the top">

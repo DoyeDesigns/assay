@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { RECEIPTS } from "../lib/receipts";
 import { useScrub } from "../hooks";
 
@@ -9,11 +9,22 @@ export function Receipts() {
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
 
+  const maxShift = useRef(0);
+  useEffect(() => {
+    const measure = () => {
+      const t = track.current;
+      maxShift.current = t ? Math.max(0, t.scrollWidth - (t.parentElement?.clientWidth ?? 0)) : 0;
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
   useScrub(scene, (p) => {
     const t = track.current;
     if (!t) return;
-    const max = Math.max(0, t.scrollWidth - (t.parentElement?.clientWidth ?? 0));
-    t.style.transform = `translate3d(${(-max * p).toFixed(1)}px,0,0)`;
+    t.style.transform = `translate3d(${(-maxShift.current * p).toFixed(1)}px,0,0)`;
     if (bar.current) bar.current.style.transform = `scaleX(${p.toFixed(3)})`;
   });
 

@@ -74,21 +74,3 @@ export function useCountUp(to: number, go: boolean, ms = 1400) {
   }, [to, go, ms]);
   return v;
 }
-
-export function useScrollY() {
-  const [y, setY] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      if (!raf)
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          setY(window.scrollY);
-        });
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  return y;
-}
