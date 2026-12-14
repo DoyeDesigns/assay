@@ -33,14 +33,14 @@ export function Stamp({ verdict, mark, runKey }: Props) {
               ASSAY OFFICE · ONYX-1 · ASSAY OFFICE · ONYX-1 ·
             </textPath>
           </text>
-          {valid && <path d="M92 150 L120 82 L148 150 M101 130 H139" strokeWidth="9" strokeLinecap="square" strokeLinejoin="miter" />}
+          {valid && <path d="M72.8 28 H168.8 V149.6 L124 194.4 H28 V72.8 Z M132.8 62 H228.8 V183.6 L184 228.4 H88 V106.8 Z" fillRule="evenodd" fill="currentColor" stroke="none" opacity="1" transform="translate(120 120) scale(0.4) translate(-128.4 -128.2)" />}
           {invalid && (
             <>
-              <path d="M92 150 L120 82 L148 150 M101 130 H139" strokeWidth="9" strokeLinecap="square" opacity="0.28" />
+              <path d="M72.8 28 H168.8 V149.6 L124 194.4 H28 V72.8 Z M132.8 62 H228.8 V183.6 L184 228.4 H88 V106.8 Z" fillRule="evenodd" fill="currentColor" stroke="none" opacity="0.28" transform="translate(120 120) scale(0.4) translate(-128.4 -128.2)" />
               <path d="M80 164 L160 76" strokeWidth="9" strokeLinecap="square" />
             </>
           )}
-          {!hit && <path d="M92 150 L120 82 L148 150 M101 130 H139" strokeWidth="5" strokeLinecap="square" opacity="0.35" />}
+          {!hit && <path d="M72.8 28 H168.8 V149.6 L124 194.4 H28 V72.8 Z M132.8 62 H228.8 V183.6 L184 228.4 H88 V106.8 Z" fillRule="evenodd" fill="currentColor" stroke="none" opacity="0.35" transform="translate(120 120) scale(0.4) translate(-128.4 -128.2)" />}
         </g>
         <g filter="url(#rough)">
           <rect x="22" y="104" width="196" height="38" fill="currentColor" opacity={hit ? 1 : 0.12} transform="rotate(-4 120 123)" />
@@ -49,11 +49,10 @@ export function Stamp({ verdict, mark, runKey }: Props) {
             y="131"
             textAnchor="middle"
             transform="rotate(-4 120 123)"
-            fontFamily="Anybody, sans-serif"
-            fontWeight="900"
+            fontFamily="Clash Display, Arial Narrow, sans-serif"
+            fontWeight="700"
             fontSize="27"
             letterSpacing="2"
-            style={{ fontVariationSettings: '"wdth" 120' }}
             fill={hit ? "var(--cupel)" : "currentColor"}
           >
             {label}
